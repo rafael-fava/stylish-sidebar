@@ -8,11 +8,11 @@ interface MainLayoutProps {
 
 const MainLayout = ({ children }: MainLayoutProps) => {
   return (
-    <div className="flex h-screen w-full overflow-hidden">
+    <div className="flex h-screen w-full overflow-hidden bg-background">
       <AppSidebar />
       
-      <main className="flex-1 overflow-auto bg-slate-50 p-6">
-        <div className="container mx-auto max-w-7xl">
+      <main className="flex-1 overflow-auto p-6">
+        <div className="mx-auto max-w-7xl">
           {children}
         </div>
       </main>

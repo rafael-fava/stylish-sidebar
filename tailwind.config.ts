@@ -67,9 +67,12 @@ export default {
 					teal: '#22A5C9',
 					'teal-light': '#5ECAE8',
 					'teal-dark': '#0D789B',
-					blue: '#1A5F7A',
+					navy: '#0F3B5B',
+					'navy-dark': '#092A42',
+					'navy-light': '#1A4D71',
 					gray: '#F6F8FA',
-					'gray-dark': '#E8EAEC'
+					'gray-dark': '#E8EAEC',
+					accent: '#8ED36E'
 				}
 			},
 			borderRadius: {

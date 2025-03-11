@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 33% 99%;
     --foreground: 222.2 84% 4.9%;
 
     --card: 0 0% 100%;
@@ -35,13 +35,13 @@
 
     --radius: 0.5rem;
 
-    --sidebar-background: 195 83% 38%;
+    --sidebar-background: 200 73% 18%;
     --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 195 100% 98%;
-    --sidebar-primary-foreground: 195 83% 38%;
-    --sidebar-accent: 195 65% 30%;
+    --sidebar-primary: 195 100% 95%;
+    --sidebar-primary-foreground: 200 73% 18%;
+    --sidebar-accent: 200 65% 25%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 195 65% 45%;
+    --sidebar-border: 200 65% 30%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -95,15 +95,19 @@
   }
 
   .mrt-sidebar {
-    @apply bg-gradient-to-b from-mrt-teal to-mrt-teal-dark shadow-lg;
+    @apply bg-gradient-to-b from-mrt-navy to-mrt-navy-dark shadow-lg transition-all duration-300;
   }
 
   .sidebar-item {
-    @apply flex items-center gap-3 px-4 py-3 text-white rounded-lg transition-all duration-200 hover:bg-white/20;
+    @apply flex items-center gap-3 px-4 py-3 text-white/90 rounded-lg transition-all duration-200 hover:bg-white/10;
   }
 
   .sidebar-item.active {
-    @apply bg-white text-mrt-teal font-medium;
+    @apply bg-white/15 text-white font-medium;
+  }
+  
+  .sidebar-item:hover {
+    @apply text-white transform translate-x-1;
   }
 
   .table-container {
@@ -119,7 +123,7 @@
   }
   
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px];
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
   }
   
   .section-title {
@@ -139,11 +143,26 @@
   .card-gradient {
     @apply bg-gradient-to-tr from-mrt-teal-light to-mrt-teal text-white;
   }
+  
+  .card-navy {
+    @apply bg-gradient-to-br from-mrt-navy to-mrt-navy-dark text-white;
+  }
+  
+  .dashboard-card {
+    @apply bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+  
+  .dashboard-card-accent {
+    @apply bg-gradient-to-br from-mrt-teal/10 to-mrt-teal/5 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300;
+  }
 }
 
 @layer utilities {
   .page-container {
-    @apply animate-fade-in space-y-6 p-6;
+    @apply animate-fade-in space-y-6;
+  }
+  
+  .hover-expand {
+    @apply transition-all duration-300 ease-in-out;
   }
 }
-
