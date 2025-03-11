@@ -14,7 +14,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 270 47% 45%;
+    --primary: 195 83% 38%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
@@ -35,13 +35,13 @@
 
     --radius: 0.5rem;
 
-    --sidebar-background: 270 47% 45%;
+    --sidebar-background: 195 83% 38%;
     --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 268 100% 98%;
-    --sidebar-primary-foreground: 270 47% 45%;
-    --sidebar-accent: 270 40% 36%;
+    --sidebar-primary: 195 100% 98%;
+    --sidebar-primary-foreground: 195 83% 38%;
+    --sidebar-accent: 195 65% 30%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 270 40% 50%;
+    --sidebar-border: 195 65% 45%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
@@ -55,7 +55,7 @@
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 270 47% 45%;
+    --primary: 195 83% 38%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 217.2 32.6% 17.5%;
@@ -74,13 +74,13 @@
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
     
-    --sidebar-background: 270 47% 25%;
+    --sidebar-background: 195 83% 25%;
     --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 270 47% 45%;
+    --sidebar-primary: 195 83% 38%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 270 40% 20%;
+    --sidebar-accent: 195 60% 20%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 270 40% 30%;
+    --sidebar-border: 195 60% 30%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -94,8 +94,8 @@
     @apply bg-background text-foreground;
   }
 
-  .sccbot-sidebar {
-    @apply bg-gradient-to-b from-sccbot-purple to-sccbot-purple-dark shadow-lg;
+  .mrt-sidebar {
+    @apply bg-gradient-to-b from-mrt-teal to-mrt-teal-dark shadow-lg;
   }
 
   .sidebar-item {
@@ -103,7 +103,7 @@
   }
 
   .sidebar-item.active {
-    @apply bg-white text-sccbot-purple font-medium;
+    @apply bg-white text-mrt-teal font-medium;
   }
 
   .table-container {
@@ -117,4 +117,33 @@
   .table-row {
     @apply border-b transition-colors hover:bg-muted/30;
   }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px];
+  }
+  
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-gray-900 pb-2 border-b border-mrt-teal/20 mb-4;
+  }
 }
+
+@layer components {
+  .stat-card {
+    @apply relative overflow-hidden rounded-xl border bg-white p-5 shadow transition-all hover:shadow-md;
+  }
+  
+  .stat-icon {
+    @apply absolute right-4 top-4 rounded-full bg-mrt-teal/10 p-2.5 text-mrt-teal;
+  }
+  
+  .card-gradient {
+    @apply bg-gradient-to-tr from-mrt-teal-light to-mrt-teal text-white;
+  }
+}
+
+@layer utilities {
+  .page-container {
+    @apply animate-fade-in space-y-6 p-6;
+  }
+}
+

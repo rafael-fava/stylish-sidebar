@@ -11,8 +11,10 @@ const MainLayout = ({ children }: MainLayoutProps) => {
     <div className="flex h-screen w-full overflow-hidden">
       <AppSidebar />
       
-      <main className="flex-1 overflow-auto bg-gray-50 p-6">
-        {children}
+      <main className="flex-1 overflow-auto bg-slate-50 p-6">
+        <div className="container mx-auto max-w-7xl">
+          {children}
+        </div>
       </main>
     </div>
   );

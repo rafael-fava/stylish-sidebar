@@ -63,13 +63,13 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				sccbot: {
-					purple: '#7E3FB3',
-					'purple-light': '#9154CB',
-					'purple-dark': '#5D2E85',
-					gold: '#F0A500',
-					gray: '#F6F6F8',
-					'gray-dark': '#E8E8E8'
+				mrt: {
+					teal: '#22A5C9',
+					'teal-light': '#5ECAE8',
+					'teal-dark': '#0D789B',
+					blue: '#1A5F7A',
+					gray: '#F6F8FA',
+					'gray-dark': '#E8EAEC'
 				}
 			},
 			borderRadius: {
@@ -113,4 +113,3 @@ export default {
 	},
 	plugins: [require("tailwindcss-animate")],
 } satisfies Config;
-

@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Briefcase, ChevronLeft, ChevronRight, ClipboardList, Home } from "lucide-react";
+import { Briefcase, ChevronLeft, ChevronRight, ClipboardList, LayoutDashboard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -28,7 +28,7 @@ const sidebarLinks: SidebarLink[] = [
   },
   {
     id: "dashboard",
-    icon: <Home size={20} />,
+    icon: <LayoutDashboard size={20} />,
     label: "Dashboard",
     path: "/dashboard",
   },
@@ -49,7 +49,7 @@ const AppSidebar = () => {
   return (
     <aside
       className={cn(
-        "sccbot-sidebar h-screen flex flex-col transition-all duration-300 relative",
+        "mrt-sidebar h-screen flex flex-col transition-all duration-300 relative",
         collapsed ? "w-20" : "w-64"
       )}
     >
@@ -57,11 +57,11 @@ const AppSidebar = () => {
         <div className={cn("flex items-center", collapsed ? "flex-col" : "gap-3")}>
           <img
             src="/lovable-uploads/bf5e355d-bfd7-495b-a557-2ca3ecf5dccb.png"
-            alt="SCC-Bot Logo"
+            alt="MRT-BAY Logo"
             className="h-12 w-12 object-contain"
           />
           {!collapsed && (
-            <span className="text-white font-bold text-xl tracking-tight">SCC-Bot</span>
+            <span className="text-white font-bold text-xl tracking-tight">MRT-BAY</span>
           )}
         </div>
       </div>
@@ -70,7 +70,7 @@ const AppSidebar = () => {
         variant="ghost"
         size="icon"
         onClick={toggleSidebar}
-        className="absolute -right-4 top-10 h-8 w-8 rounded-full bg-white text-sccbot-purple hover:bg-gray-100 shadow-md"
+        className="absolute -right-4 top-10 h-8 w-8 rounded-full bg-white text-mrt-teal hover:bg-gray-100 shadow-md"
       >
         {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
       </Button>
@@ -102,8 +102,8 @@ const AppSidebar = () => {
       <div className="p-4 mt-auto">
         {!collapsed && (
           <div className="bg-white/10 rounded-lg p-3 text-white text-xs text-center">
-            <p>SCC-Bot v1.0</p>
-            <p className="mt-1 text-white/70">© 2023 SCC-Bot</p>
+            <p>MRT-BAY v1.0</p>
+            <p className="mt-1 text-white/70">© 2023 MRT-BAY</p>
           </div>
         )}
       </div>
