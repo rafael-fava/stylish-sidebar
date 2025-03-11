@@ -11,6 +11,27 @@ import {
   LineChart,
   Briefcase
 } from "lucide-react";
+import { 
+  LineChart as RechartsLineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Legend
+} from "recharts";
+
+// Sample data for the chart
+const chartData = [
+  { month: 'Jan', projetos: 25, concluidos: 10 },
+  { month: 'Fev', projetos: 30, concluidos: 15 },
+  { month: 'Mar', projetos: 35, concluidos: 18 },
+  { month: 'Abr', projetos: 40, concluidos: 22 },
+  { month: 'Mai', projetos: 38, concluidos: 20 },
+  { month: 'Jun', projetos: 42, concluidos: 25 },
+  { month: 'Jul', projetos: 43, concluidos: 28 },
+];
 
 const Dashboard = () => {
   return (
@@ -114,10 +135,55 @@ const Dashboard = () => {
               Visão Geral
             </CardTitle>
           </CardHeader>
-          <CardContent className="h-64 flex items-center justify-center bg-mrt-gray/50 rounded-lg">
-            <div className="text-center">
-              <FileBarChart className="h-12 w-12 mx-auto text-mrt-teal/30 mb-2" />
-              <p className="text-muted-foreground">Gráfico de visão geral será exibido aqui.</p>
+          <CardContent>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <RechartsLineChart
+                  data={chartData}
+                  margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                  <XAxis 
+                    dataKey="month" 
+                    tick={{ fontSize: 12 }}
+                    stroke="#888888"
+                  />
+                  <YAxis 
+                    tick={{ fontSize: 12 }}
+                    stroke="#888888"
+                  />
+                  <Tooltip 
+                    contentStyle={{
+                      backgroundColor: '#fff',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '0.5rem',
+                      boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                    }}
+                  />
+                  <Legend 
+                    verticalAlign="top" 
+                    height={36}
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="projetos" 
+                    stroke="#22A5C9" 
+                    strokeWidth={2} 
+                    dot={{ r: 4 }}
+                    activeDot={{ r: 6 }}
+                    name="Projetos" 
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="concluidos" 
+                    stroke="#8ED36E" 
+                    strokeWidth={2} 
+                    dot={{ r: 4 }}
+                    activeDot={{ r: 6 }}
+                    name="Concluídos" 
+                  />
+                </RechartsLineChart>
+              </ResponsiveContainer>
             </div>
           </CardContent>
         </Card>
