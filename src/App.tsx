@@ -8,6 +8,8 @@ import MainLayout from "./components/MainLayout";
 import Projetos from "./pages/Projetos";
 import TabelasBasicas from "./pages/TabelasBasicas";
 import Dashboard from "./pages/Dashboard";
+import Relatorios from "./pages/Relatorios";
+import Metricas from "./pages/Metricas";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +43,22 @@ const App = () => (
             element={
               <MainLayout>
                 <Dashboard />
+              </MainLayout>
+            } 
+          />
+          <Route 
+            path="/relatorios" 
+            element={
+              <MainLayout>
+                <Relatorios />
+              </MainLayout>
+            } 
+          />
+          <Route 
+            path="/metricas" 
+            element={
+              <MainLayout>
+                <Metricas />
               </MainLayout>
             } 
           />
