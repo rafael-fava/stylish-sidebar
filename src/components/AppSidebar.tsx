@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { 
   BarChart3, 
@@ -10,7 +10,9 @@ import {
   FileBarChart2, 
   HelpCircle, 
   LayoutDashboard, 
-  Settings
+  Settings,
+  PieChart,
+  Cog
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -26,58 +28,51 @@ type SidebarLink = {
 const sidebarLinks: SidebarLink[] = [
   {
     id: "projetos",
-    icon: <Briefcase size={18} />,
+    icon: <Briefcase size={22} />,
     label: "Projetos",
     path: "/projetos",
   },
   {
     id: "tabelas",
-    icon: <ClipboardList size={18} />,
+    icon: <ClipboardList size={22} />,
     label: "Tabelas Básicas",
     path: "/tabelas",
   },
   {
+    id: "operacao",
+    icon: <Cog size={22} />,
+    label: "Operação",
+    path: "/operacao",
+  },
+  {
+    id: "dados",
+    icon: <PieChart size={22} />,
+    label: "Dados",
+    path: "/dados",
+  },
+  {
     id: "dashboard",
-    icon: <LayoutDashboard size={18} />,
+    icon: <LayoutDashboard size={22} />,
     label: "Dashboard",
     path: "/dashboard",
   },
   {
     id: "relatorios",
-    icon: <FileBarChart2 size={18} />,
+    icon: <FileBarChart2 size={22} />,
     label: "Relatórios",
     path: "/relatorios",
   },
   {
     id: "metricas",
-    icon: <BarChart3 size={18} />,
+    icon: <BarChart3 size={22} />,
     label: "Métricas",
     path: "/metricas",
   },
 ];
 
 const AppSidebar = () => {
-  const [collapsed, setCollapsed] = useState(true);
-  const [hovered, setHovered] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
-
-  // Auto-expand on hover, with slight delay
-  useEffect(() => {
-    let timeout: number;
-    if (hovered && collapsed) {
-      timeout = window.setTimeout(() => {
-        setCollapsed(false);
-      }, 300);
-    } else if (!hovered && !collapsed) {
-      timeout = window.setTimeout(() => {
-        setCollapsed(true);
-      }, 600);
-    }
-    
-    return () => {
-      clearTimeout(timeout);
-    };
-  }, [hovered, collapsed]);
 
   const toggleSidebar = () => {
     setCollapsed(!collapsed);
@@ -91,20 +86,18 @@ const AppSidebar = () => {
     <aside
       className={cn(
         "mrt-sidebar h-screen flex flex-col transition-all duration-300 relative z-10",
-        collapsed ? "w-20" : "w-64"
+        collapsed ? "w-20" : "w-[9vw]"
       )}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
     >
       <div className="flex items-center justify-center py-6">
-        <div className={cn("flex items-center", collapsed ? "flex-col" : "gap-3")}>
+        <div className="flex flex-col items-center gap-2">
           <img
-            src="/lovable-uploads/bf5e355d-bfd7-495b-a557-2ca3ecf5dccb.png"
-            alt="MRT-BAY Logo"
-            className="h-10 w-10 object-contain"
+            src="/lovable-uploads/6258b004-42eb-4e99-9d58-e2ee92de23cb.png"
+            alt="SCC Bot Logo"
+            className="h-12 w-12 object-contain"
           />
           {!collapsed && (
-            <span className="text-white font-bold text-xl tracking-tight">MRT-BAY</span>
+            <span className="text-white font-bold text-xl tracking-tight">SCCBot</span>
           )}
         </div>
       </div>
@@ -118,35 +111,38 @@ const AppSidebar = () => {
         {collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}
       </Button>
 
-      <div className="flex-1 overflow-y-auto px-3 py-2">
-        <TooltipProvider delayDuration={200}>
-          <nav className="space-y-1">
-            {sidebarLinks.map((link) => (
-              <Tooltip key={link.id}>
-                <TooltipTrigger asChild>
-                  <Link
-                    to={link.path}
-                    className={cn(
-                      "sidebar-item",
-                      isActive(link.path) && "active"
-                    )}
-                  >
-                    <span className="flex-shrink-0">{link.icon}</span>
-                    {!collapsed && <span className="truncate">{link.label}</span>}
-                  </Link>
-                </TooltipTrigger>
-                {collapsed && <TooltipContent side="right">{link.label}</TooltipContent>}
-              </Tooltip>
-            ))}
-          </nav>
-        </TooltipProvider>
+      <div className="flex-1 overflow-y-auto px-3 py-6">
+        <nav className="space-y-8">
+          {sidebarLinks.map((link) => (
+            <Link
+              key={link.id}
+              to={link.path}
+              className={cn(
+                "flex flex-col items-center justify-center text-center gap-2 py-2 text-white/80 hover:text-white transition-colors",
+                isActive(link.path) && "text-white"
+              )}
+            >
+              <div className={cn(
+                "rounded-md p-2",
+                isActive(link.path) ? "bg-white/15" : "bg-transparent"
+              )}>
+                {link.icon}
+              </div>
+              {!collapsed && <span className="text-sm font-medium">{link.label}</span>}
+            </Link>
+          ))}
+        </nav>
       </div>
 
-      <div className={cn("px-3 py-4 mt-auto border-t border-white/10", collapsed ? "text-center" : "")}>
+      <div className="px-3 py-4 mt-auto border-t border-white/10">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size={collapsed ? "icon" : "sm"} className="text-white/80 hover:text-white hover:bg-white/10 w-full justify-start gap-2">
+              <Button 
+                variant="ghost" 
+                size={collapsed ? "icon" : "sm"} 
+                className="text-white/80 hover:text-white hover:bg-white/10 w-full justify-center gap-2"
+              >
                 <Settings size={18} />
                 {!collapsed && <span>Configurações</span>}
               </Button>
@@ -158,7 +154,11 @@ const AppSidebar = () => {
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size={collapsed ? "icon" : "sm"} className="text-white/80 hover:text-white hover:bg-white/10 w-full justify-start gap-2 mt-1">
+              <Button 
+                variant="ghost" 
+                size={collapsed ? "icon" : "sm"} 
+                className="text-white/80 hover:text-white hover:bg-white/10 w-full justify-center gap-2 mt-1"
+              >
                 <HelpCircle size={18} />
                 {!collapsed && <span>Ajuda</span>}
               </Button>
@@ -170,8 +170,8 @@ const AppSidebar = () => {
 
       {!collapsed && (
         <div className="p-3 text-white/60 text-xs text-center border-t border-white/10">
-          <p>MRT-BAY v1.0</p>
-          <p className="mt-1">© 2024 MRT-BAY</p>
+          <p>SCCBot v1.0</p>
+          <p className="mt-1">© 2024 SCCBot</p>
         </div>
       )}
     </aside>
