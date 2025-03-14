@@ -93,12 +93,9 @@ const AppSidebar = () => {
         <div className="flex flex-col items-center gap-2">
           <img
             src="/lovable-uploads/6258b004-42eb-4e99-9d58-e2ee92de23cb.png"
-            alt="SCC Bot Logo"
+            alt="Logo"
             className="h-12 w-12 object-contain"
           />
-          {!collapsed && (
-            <span className="text-white font-bold text-xl tracking-tight">SCCBot</span>
-          )}
         </div>
       </div>
 
@@ -135,43 +132,49 @@ const AppSidebar = () => {
       </div>
 
       <div className="px-3 py-4 mt-auto border-t border-white/10">
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button 
-                variant="ghost" 
-                size={collapsed ? "icon" : "sm"} 
-                className="text-white/80 hover:text-white hover:bg-white/10 w-full justify-center gap-2"
-              >
-                <Settings size={18} />
-                {!collapsed && <span>Configurações</span>}
-              </Button>
-            </TooltipTrigger>
-            {collapsed && <TooltipContent side="right">Configurações</TooltipContent>}
-          </Tooltip>
-        </TooltipProvider>
+        <div className="flex flex-col items-center gap-2">
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  size={collapsed ? "icon" : "sm"} 
+                  className="text-white/80 hover:text-white hover:bg-white/10 w-full justify-center"
+                >
+                  <div className="flex flex-col items-center">
+                    <Settings size={18} />
+                    {!collapsed && <span className="text-sm mt-1">Configurações</span>}
+                  </div>
+                </Button>
+              </TooltipTrigger>
+              {collapsed && <TooltipContent side="right">Configurações</TooltipContent>}
+            </Tooltip>
+          </TooltipProvider>
         
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button 
-                variant="ghost" 
-                size={collapsed ? "icon" : "sm"} 
-                className="text-white/80 hover:text-white hover:bg-white/10 w-full justify-center gap-2 mt-1"
-              >
-                <HelpCircle size={18} />
-                {!collapsed && <span>Ajuda</span>}
-              </Button>
-            </TooltipTrigger>
-            {collapsed && <TooltipContent side="right">Ajuda</TooltipContent>}
-          </Tooltip>
-        </TooltipProvider>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  size={collapsed ? "icon" : "sm"} 
+                  className="text-white/80 hover:text-white hover:bg-white/10 w-full justify-center"
+                >
+                  <div className="flex flex-col items-center">
+                    <HelpCircle size={18} />
+                    {!collapsed && <span className="text-sm mt-1">Ajuda</span>}
+                  </div>
+                </Button>
+              </TooltipTrigger>
+              {collapsed && <TooltipContent side="right">Ajuda</TooltipContent>}
+            </Tooltip>
+          </TooltipProvider>
+        </div>
       </div>
 
       {!collapsed && (
         <div className="p-3 text-white/60 text-xs text-center border-t border-white/10">
-          <p>SCCBot v1.0</p>
-          <p className="mt-1">© 2024 SCCBot</p>
+          <p>v1.0</p>
+          <p className="mt-1">© 2024</p>
         </div>
       )}
     </aside>
