@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { NewProjectDialog } from "@/components/NewProjectDialog";
 
 type Projeto = {
   id: string;
@@ -103,6 +104,7 @@ const getStatusBadge = (status: string) => {
 const Projetos = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [projetos] = useState<Projeto[]>(projetosDummy);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   const filteredProjetos = projetos.filter(
     (projeto) =>
@@ -124,7 +126,10 @@ const Projetos = () => {
             <Filter className="mr-2 h-4 w-4 text-muted-foreground" />
             Filtrar
           </Button>
-          <Button className="bg-mrt-teal hover:bg-mrt-teal-dark text-white gap-2">
+          <Button 
+            className="bg-mrt-teal hover:bg-mrt-teal-dark text-white gap-2"
+            onClick={() => setDialogOpen(true)}
+          >
             <PlusCircle className="h-4 w-4" />
             Novo Projeto
           </Button>
@@ -293,6 +298,8 @@ const Projetos = () => {
           </div>
         </TabsContent>
       </Tabs>
+      
+      <NewProjectDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </div>
   );
 };
