@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -9,7 +10,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { NewProjectDialog } from "@/components/NewProjectDialog";
 
 type Projeto = {
   id: string;
@@ -104,7 +104,7 @@ const getStatusBadge = (status: string) => {
 const Projetos = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [projetos] = useState<Projeto[]>(projetosDummy);
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const navigate = useNavigate();
 
   const filteredProjetos = projetos.filter(
     (projeto) =>
@@ -128,7 +128,7 @@ const Projetos = () => {
           </Button>
           <Button 
             className="bg-mrt-teal hover:bg-mrt-teal-dark text-white gap-2"
-            onClick={() => setDialogOpen(true)}
+            onClick={() => navigate("/projetos/novo")}
           >
             <PlusCircle className="h-4 w-4" />
             Novo Projeto
@@ -298,8 +298,6 @@ const Projetos = () => {
           </div>
         </TabsContent>
       </Tabs>
-      
-      <NewProjectDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </div>
   );
 };

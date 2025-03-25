@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import Projetos from "./pages/Projetos";
+import NovoProjeto from "./pages/NovoProjeto";
 import TabelasBasicas from "./pages/TabelasBasicas";
 import Dashboard from "./pages/Dashboard";
 import Relatorios from "./pages/Relatorios";
@@ -27,6 +28,14 @@ const App = () => (
             element={
               <MainLayout>
                 <Projetos />
+              </MainLayout>
+            } 
+          />
+          <Route 
+            path="/projetos/novo" 
+            element={
+              <MainLayout>
+                <NovoProjeto />
               </MainLayout>
             } 
           />
