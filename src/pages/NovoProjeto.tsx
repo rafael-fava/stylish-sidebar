@@ -10,8 +10,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { ArrowLeft, FileText } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { ArrowLeft, FileText, HelpCircle, Info, CheckCircle2, Clock, Users } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
 // Define form schema using Zod
 const formSchema = z.object({
@@ -85,9 +87,6 @@ export default function NovoProjeto() {
               <FileText className="h-6 w-6 text-mrt-teal" />
               Informações do Projeto
             </CardTitle>
-            <CardDescription>
-              Preencha as informações abaixo para criar um novo projeto. Os campos marcados com * são obrigatórios.
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -97,7 +96,22 @@ export default function NovoProjeto() {
                   name="nome"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-base">Nome do Projeto *</FormLabel>
+                      <FormLabel className="text-base">
+                        Nome do Projeto *
+                        <HoverCard>
+                          <HoverCardTrigger asChild>
+                            <Info className="h-4 w-4 inline-block ml-2 text-muted-foreground cursor-help" />
+                          </HoverCardTrigger>
+                          <HoverCardContent className="w-80">
+                            <div className="space-y-2">
+                              <h4 className="text-sm font-semibold">Nome do Projeto</h4>
+                              <p className="text-sm">
+                                Escolha um nome descritivo que facilite a identificação entre outros projetos.
+                              </p>
+                            </div>
+                          </HoverCardContent>
+                        </HoverCard>
+                      </FormLabel>
                       <FormControl>
                         <Input 
                           placeholder="Digite o nome do projeto" 
@@ -174,29 +188,109 @@ export default function NovoProjeto() {
           </CardContent>
         </Card>
 
-        <Card className="col-span-1">
-          <CardHeader>
-            <CardTitle className="text-xl">Dicas Úteis</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4 text-sm">
-              <div className="p-3 bg-blue-50 rounded-md border border-blue-100">
-                <h3 className="font-medium text-blue-800 mb-1">Nome do Projeto</h3>
-                <p className="text-blue-700">Escolha um nome claro e descritivo que facilite a identificação do projeto.</p>
+        <div className="col-span-1 space-y-6">
+          {/* Timeline Component */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-xl flex items-center gap-2">
+                <Clock className="h-5 w-5 text-mrt-teal" />
+                Ciclo de Vida do Projeto
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="relative pl-6 border-l border-muted">
+                {[
+                  { title: "Criação", desc: "Definição inicial e escopo", active: true },
+                  { title: "Planejamento", desc: "Desenvolvimento do plano", active: false },
+                  { title: "Execução", desc: "Implementação do projeto", active: false },
+                  { title: "Monitoramento", desc: "Acompanhamento e controle", active: false },
+                  { title: "Encerramento", desc: "Finalização e revisão", active: false }
+                ].map((step, i) => (
+                  <div key={i} className="mb-5 relative">
+                    <div className={`absolute -left-[27px] h-6 w-6 rounded-full ${step.active ? 'bg-mrt-teal text-white' : 'bg-muted border border-border'} flex items-center justify-center`}>
+                      {step.active && <CheckCircle2 className="h-4 w-4" />}
+                    </div>
+                    <h4 className={`text-base ${step.active ? 'font-semibold text-mrt-teal' : 'font-medium text-muted-foreground'}`}>{step.title}</h4>
+                    <p className="text-sm text-muted-foreground">{step.desc}</p>
+                  </div>
+                ))}
               </div>
-              
-              <div className="p-3 bg-amber-50 rounded-md border border-amber-100">
-                <h3 className="font-medium text-amber-800 mb-1">Tipo de Projeto</h3>
-                <p className="text-amber-700">Selecione o tipo que melhor se adequa à natureza do seu projeto.</p>
+            </CardContent>
+          </Card>
+
+          {/* FAQ Accordion */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-xl flex items-center gap-2">
+                <HelpCircle className="h-5 w-5 text-mrt-teal" />
+                Perguntas Frequentes
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger className="text-base font-medium">Como escolher o tipo do projeto?</AccordionTrigger>
+                  <AccordionContent>
+                    Selecione o tipo que melhor representa a natureza principal do seu projeto, considerando o objetivo final.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-2">
+                  <AccordionTrigger className="text-base font-medium">Posso editar depois de criar?</AccordionTrigger>
+                  <AccordionContent>
+                    Sim, depois de criado, é possível editar todos os detalhes do projeto na página de visualização.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-3">
+                  <AccordionTrigger className="text-base font-medium">Quem pode ver meu projeto?</AccordionTrigger>
+                  <AccordionContent>
+                    Por padrão, apenas você e os colaboradores adicionados terão acesso. Você pode gerenciar as permissões a qualquer momento.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
+
+          {/* Stats/Benefits */}
+          <Card className="bg-gradient-to-br from-mrt-navy to-mrt-navy-dark text-white">
+            <CardHeader>
+              <CardTitle className="text-xl flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Benefícios do Gerenciamento
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1 rounded-full bg-white/20">
+                    <CheckCircle2 className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium">Maior produtividade</h4>
+                    <p className="text-sm text-white/80">Aumento de 30% na eficiência da equipe</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1 rounded-full bg-white/20">
+                    <CheckCircle2 className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium">Melhor comunicação</h4>
+                    <p className="text-sm text-white/80">Redução de falhas de comunicação em 45%</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="mt-1 p-1 rounded-full bg-white/20">
+                    <CheckCircle2 className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium">Controle de recursos</h4>
+                    <p className="text-sm text-white/80">Economia média de 20% em custos operacionais</p>
+                  </div>
+                </div>
               </div>
-              
-              <div className="p-3 bg-emerald-50 rounded-md border border-emerald-100">
-                <h3 className="font-medium text-emerald-800 mb-1">Descrição</h3>
-                <p className="text-emerald-700">Forneça detalhes suficientes para que todos entendam os objetivos do projeto.</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );
