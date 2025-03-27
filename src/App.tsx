@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import Projetos from "./pages/Projetos";
 import NovoProjeto from "./pages/NovoProjeto";
+import ProjetoDetalhes from "./pages/ProjetoDetalhes";
 import TabelasBasicas from "./pages/TabelasBasicas";
 import Dashboard from "./pages/Dashboard";
 import Relatorios from "./pages/Relatorios";
@@ -36,6 +37,14 @@ const App = () => (
             element={
               <MainLayout>
                 <NovoProjeto />
+              </MainLayout>
+            } 
+          />
+          <Route 
+            path="/projetos/:id" 
+            element={
+              <MainLayout>
+                <ProjetoDetalhes />
               </MainLayout>
             } 
           />

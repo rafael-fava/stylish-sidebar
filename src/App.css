@@ -1,1 +1,30 @@
+
 /* This file is kept minimal as we're using Tailwind CSS for styling */
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.table-header {
+  background-color: #f9fafb;
+}
+
+.table-row:hover {
+  background-color: #f9fafb;
+}

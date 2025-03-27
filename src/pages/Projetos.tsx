@@ -242,7 +242,9 @@ const Projetos = () => {
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
-                                <DropdownMenuItem>Visualizar detalhes</DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => navigate(`/projetos/${projeto.id}`)}>
+                                  Visualizar detalhes
+                                </DropdownMenuItem>
                                 <DropdownMenuItem>Editar projeto</DropdownMenuItem>
                                 <DropdownMenuItem className="text-red-600">Excluir projeto</DropdownMenuItem>
                               </DropdownMenuContent>
