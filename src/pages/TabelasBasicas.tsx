@@ -1,10 +1,12 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
-import { Building2, Search, Users } from "lucide-react";
+import { Building2, FilePlus2, Plus, Search, Users } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
 
 const fabricantesMock = [
   { id: 1, nome: "Embraer", categoria: "Aeronáutica", projetos: 12 },
@@ -23,6 +25,7 @@ const executoresMock = [
 ];
 
 const TabelasBasicas = () => {
+  const navigate = useNavigate();
   const [searchFabricante, setSearchFabricante] = useState("");
   const [searchExecutor, setSearchExecutor] = useState("");
 
@@ -48,7 +51,7 @@ const TabelasBasicas = () => {
 
         <TabsContent value="fabricantes">
           <div className="space-y-6">
-            {/* Search and Stats */}
+            {/* Search, Stats and Action Button */}
             <div className="flex flex-col md:flex-row gap-4 justify-between">
               <div className="relative w-full md:w-1/3">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -59,33 +62,41 @@ const TabelasBasicas = () => {
                   onChange={(e) => setSearchFabricante(e.target.value)}
                 />
               </div>
-              <div className="grid grid-cols-3 gap-4">
-                <Card className="bg-gradient-to-br from-mrt-teal-light to-mrt-teal text-white">
-                  <CardContent className="p-4 flex justify-between items-center">
-                    <div>
-                      <p className="text-sm font-medium">Total de Fabricantes</p>
-                      <p className="text-2xl font-bold">{fabricantesMock.length}</p>
-                    </div>
-                    <Building2 size={32} className="opacity-70" />
-                  </CardContent>
-                </Card>
-                <Card className="bg-white">
-                  <CardContent className="p-4 flex justify-between items-center">
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Projetos Ativos</p>
-                      <p className="text-2xl font-bold">{fabricantesMock.reduce((acc, curr) => acc + curr.projetos, 0)}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-white">
-                  <CardContent className="p-4 flex justify-between items-center">
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Categorias</p>
-                      <p className="text-2xl font-bold">{new Set(fabricantesMock.map(f => f.categoria)).size}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+              <Button 
+                className="bg-mrt-teal hover:bg-mrt-teal-dark text-white transition-colors"
+                onClick={() => navigate("/fabricantes/novo")}
+              >
+                <Plus className="mr-2 h-4 w-4" />
+                Novo Fabricante
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-4">
+              <Card className="bg-gradient-to-br from-mrt-teal-light to-mrt-teal text-white">
+                <CardContent className="p-4 flex justify-between items-center">
+                  <div>
+                    <p className="text-sm font-medium">Total de Fabricantes</p>
+                    <p className="text-2xl font-bold">{fabricantesMock.length}</p>
+                  </div>
+                  <Building2 size={32} className="opacity-70" />
+                </CardContent>
+              </Card>
+              <Card className="bg-white">
+                <CardContent className="p-4 flex justify-between items-center">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Projetos Ativos</p>
+                    <p className="text-2xl font-bold">{fabricantesMock.reduce((acc, curr) => acc + curr.projetos, 0)}</p>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-white">
+                <CardContent className="p-4 flex justify-between items-center">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Categorias</p>
+                    <p className="text-2xl font-bold">{new Set(fabricantesMock.map(f => f.categoria)).size}</p>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Table */}
@@ -131,7 +142,7 @@ const TabelasBasicas = () => {
 
         <TabsContent value="executores">
           <div className="space-y-6">
-            {/* Search and Stats */}
+            {/* Search, Stats and Action Button */}
             <div className="flex flex-col md:flex-row gap-4 justify-between">
               <div className="relative w-full md:w-1/3">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -142,33 +153,41 @@ const TabelasBasicas = () => {
                   onChange={(e) => setSearchExecutor(e.target.value)}
                 />
               </div>
-              <div className="grid grid-cols-3 gap-4">
-                <Card className="bg-gradient-to-br from-mrt-navy-light to-mrt-navy-dark text-white">
-                  <CardContent className="p-4 flex justify-between items-center">
-                    <div>
-                      <p className="text-sm font-medium">Total de Executores</p>
-                      <p className="text-2xl font-bold">{executoresMock.length}</p>
-                    </div>
-                    <Users size={32} className="opacity-70" />
-                  </CardContent>
-                </Card>
-                <Card className="bg-white">
-                  <CardContent className="p-4 flex justify-between items-center">
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Projetos em Execução</p>
-                      <p className="text-2xl font-bold">{executoresMock.reduce((acc, curr) => acc + curr.projetos, 0)}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-white">
-                  <CardContent className="p-4 flex justify-between items-center">
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">Tipos</p>
-                      <p className="text-2xl font-bold">{new Set(executoresMock.map(e => e.tipo)).size}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+              <Button 
+                className="bg-mrt-navy-dark hover:bg-mrt-navy text-white transition-colors"
+                onClick={() => navigate("/executores/novo")}
+              >
+                <Plus className="mr-2 h-4 w-4" />
+                Novo Executor
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-4">
+              <Card className="bg-gradient-to-br from-mrt-navy-light to-mrt-navy-dark text-white">
+                <CardContent className="p-4 flex justify-between items-center">
+                  <div>
+                    <p className="text-sm font-medium">Total de Executores</p>
+                    <p className="text-2xl font-bold">{executoresMock.length}</p>
+                  </div>
+                  <Users size={32} className="opacity-70" />
+                </CardContent>
+              </Card>
+              <Card className="bg-white">
+                <CardContent className="p-4 flex justify-between items-center">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Projetos em Execução</p>
+                    <p className="text-2xl font-bold">{executoresMock.reduce((acc, curr) => acc + curr.projetos, 0)}</p>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-white">
+                <CardContent className="p-4 flex justify-between items-center">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Tipos</p>
+                    <p className="text-2xl font-bold">{new Set(executoresMock.map(e => e.tipo)).size}</p>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Table */}

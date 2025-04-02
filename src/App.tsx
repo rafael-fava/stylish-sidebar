@@ -9,6 +9,7 @@ import Projetos from "./pages/Projetos";
 import NovoProjeto from "./pages/NovoProjeto";
 import ProjetoDetalhes from "./pages/ProjetoDetalhes";
 import TabelasBasicas from "./pages/TabelasBasicas";
+import NovoFabricante from "./pages/NovoFabricante";
 import Dashboard from "./pages/Dashboard";
 import Relatorios from "./pages/Relatorios";
 import Metricas from "./pages/Metricas";
@@ -53,6 +54,14 @@ const App = () => (
             element={
               <MainLayout>
                 <TabelasBasicas />
+              </MainLayout>
+            } 
+          />
+          <Route 
+            path="/fabricantes/novo" 
+            element={
+              <MainLayout>
+                <NovoFabricante />
               </MainLayout>
             } 
           />
