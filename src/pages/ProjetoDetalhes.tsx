@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { 
@@ -6,7 +5,7 @@ import {
   FileText, 
   Building, 
   User, 
-  Cube, 
+  Box, 
   Ruler, 
   Tag, 
   Link, 
@@ -30,7 +29,6 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 
-// Dummy data for demonstration
 const projetoDetalhes = {
   id: "19fev1008_teste",
   tramo: "TR9000103A",
@@ -44,7 +42,6 @@ const projetoDetalhes = {
   descricao: "Descrição detalhada do projeto de dissecação"
 };
 
-// Dummy anomaly data
 const anomalias = [
   { 
     id: "73999.0", 
@@ -103,12 +100,8 @@ const ProjetoDetalhes = () => {
   const { id } = useParams();
   const [activeTab, setActiveTab] = useState("anomalias");
 
-  // In a real application, we would fetch the project details using the ID
-  // from a database or API. For now, we'll use our dummy data.
-
   return (
     <div className="space-y-6 animate-fade-in pb-8">
-      {/* Breadcrumb navigation */}
       <Breadcrumb className="mb-6">
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -121,7 +114,6 @@ const ProjetoDetalhes = () => {
         </BreadcrumbList>
       </Breadcrumb>
 
-      {/* Header with actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">Dado de Dissecação Detalhado</h1>
@@ -139,7 +131,6 @@ const ProjetoDetalhes = () => {
         </div>
       </div>
 
-      {/* Project details card with modern design */}
       <Card className="overflow-hidden border-none shadow-md">
         <CardHeader className="bg-gradient-to-r from-mrt-navy to-mrt-teal-dark p-6">
           <CardTitle className="text-white text-2xl font-semibold">Informações do Projeto</CardTitle>
@@ -180,7 +171,7 @@ const ProjetoDetalhes = () => {
             
             <div className="flex flex-col space-y-1">
               <div className="flex items-center space-x-2">
-                <Cube className="h-4 w-4 text-mrt-teal" />
+                <Box className="h-4 w-4 text-mrt-teal" />
                 <span className="text-sm font-medium text-muted-foreground">Estrutura</span>
               </div>
               <span className="font-semibold text-base">{projetoDetalhes.estrutura}</span>
@@ -228,7 +219,6 @@ const ProjetoDetalhes = () => {
         </CardContent>
       </Card>
 
-      {/* Tabs for anomalies, defects, and analysis */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="mb-4">
           <TabsTrigger value="anomalias">Anomalias</TabsTrigger>
